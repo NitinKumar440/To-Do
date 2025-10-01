@@ -1,0 +1,198 @@
+.task-item {
+  background-color:	#E0ECF1;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.task-item:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.task-item.editing {
+  border-color: #007bff;
+  background-color: #f8f9fa;
+}
+
+.task-content {
+  margin-bottom: 15px;
+}
+
+.task-title {
+  color: #333;
+  margin-bottom: 12px;
+  font-size: 1.3rem;
+}
+
+.task-description-container {
+  position: relative;
+}
+
+.task-description {
+  color: 	#1B3C53;
+  line-height: 1.6;
+  margin-bottom: 8px;
+  word-wrap: break-word;
+  word-break: break-word;
+}
+
+.task-description.collapsed {
+  max-height: 80px;
+  overflow: hidden;
+  position: relative;
+}
+
+.task-description.expanded {
+  max-height: 200px;
+  overflow-y: auto;
+  padding-right: 8px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 12px;
+  background-color: #fafafa;
+  position: relative;
+}
+
+/* Custom scrollbar for the expanded description */
+.task-description.expanded::-webkit-scrollbar {
+  width: 6px;
+}
+
+.task-description.expanded::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.task-description.expanded::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.task-description.expanded::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* For Firefox */
+.task-description.expanded {
+  scrollbar-width: thin;
+  scrollbar-color: #c1c1c1 #f1f1f1;
+}
+
+.expand-toggle-btn {
+  background: none;
+  border: none;
+  color: #007bff;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px 0;
+  text-decoration: underline;
+  transition: color 0.3s ease;
+  margin-top: 5px;
+}
+
+.expand-toggle-btn:hover {
+  color: #0056b3;
+  text-decoration: none;
+}
+
+.expand-toggle-btn:focus {
+  outline: none;
+  color: #0056b3;
+}
+
+.task-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.edit-input,
+.edit-textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 5px;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.edit-input:focus,
+.edit-textarea:focus {
+  outline: none;
+  border-color: #007bff;
+}
+
+.edit-textarea {
+  resize: vertical;
+  min-height: 100px;
+  max-height: 200px;
+  font-family: inherit;
+  overflow-y: auto;
+}
+
+/* Custom scrollbar for edit textarea */
+.edit-textarea::-webkit-scrollbar {
+  width: 6px;
+}
+
+.edit-textarea::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.edit-textarea::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.edit-textarea::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+@media (max-width: 768px) {
+  .task-actions {
+    flex-direction: column;
+  }
+  
+  .btn {
+    margin: 2px 0;
+  }
+  
+  .task-description.expanded {
+    max-height: 150px;
+  }
+}
+
+/* Animation for smooth expand/collapse */
+.task-description {
+  transition: all 0.3s ease;
+}
+
+/* Word count indicator for very long descriptions */
+.task-description-container::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background: linear-gradient(transparent, white);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.task-description.collapsed + .expand-toggle-btn::before {
+  content: "";
+  position: absolute;
+  bottom: 25px;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background: linear-gradient(transparent, white);
+  pointer-events: none;
+}

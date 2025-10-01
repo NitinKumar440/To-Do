@@ -1,0 +1,23 @@
+.task-list-container {
+  padding: 30px;
+}
+
+.task-list-container h2 {
+  margin-bottom: 20px;
+  color: #CCE4F6;
+  font-size: 1.5rem;
+}
+
+.no-tasks {
+  text-align: center;
+  color: #666;
+  font-style: italic;
+  padding: 40px 20px;
+  font-size: 1.1rem;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
